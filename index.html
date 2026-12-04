@@ -2,8 +2,21 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="CSM pre-module build 0.5">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A2943">
+<meta name="description" content="A 30-minute interactive introduction to the Capability Systems Methodology: why good teams can still let people down, and what to do about it.">
+<meta property="og:title" content="Introduction to CSM">
+<meta property="og:description" content="A 30-minute interactive introduction to the Capability Systems Methodology: why good teams can still let people down, and what to do about it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cover.jpg">
+<meta name="generator" content="CSM pre-module web build 1.1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Intro to CSM">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <title>Introduction to CSM</title>
 <style>
 /* Introduction to CSM – kelle.Studio palette, cover-inspired line style, WCAG 2.2 AA. */
@@ -403,11 +416,206 @@ h1{font-size:2.15rem}
 @media (max-width:820px){ .lenses.n3,.lenses.n2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))} .lens{font-size:1rem} }
 .lenses .lens-art svg{max-height:34vh}
 
+/* 1.3 timeline: each line runs from the edge of one circle to the edge of the next, and the highlight sits below the line */
+.tl li::before{left:calc(-50% + 4px);right:calc(50% + 14px)}
+.tl li.bad{background:linear-gradient(transparent 28px,#FFF1EE 28px);border-radius:0 0 10px 10px}
+
+/* buy the book */
+.book .buy{margin:10px 0 0}
+.buy-btn{background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:none}
+.buy-btn:hover{background:#003A69}
+.book:not(.big) .buy-btn{min-height:40px;padding:6px 14px;font-size:.9rem}
+
+/* phone note on the opening screen (shown on small screens only) and full screen buttons */
+.device-note{display:none}
+.fs-big{background:#fff;color:var(--navy);border-color:#fff}
+.fs-big:hover{background:var(--aqua)}
+@media (max-width:820px){
+  .device-note{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(172,228,232,.45);border-radius:12px;padding:12px 14px;margin:14px 0 4px;color:#fff}
+  .device-note .ico{color:var(--aqua);margin-top:2px}
+  .device-note p{margin:0 0 8px}
+  .device-note p:last-child{margin-bottom:0}
+  .device-note .small{color:var(--aqua);display:block}
+}
+
+/* ===== Mobile pass (web edition). Loaded last so it wins over the desktop design passes. ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg{max-width:100%}
+.screen{overflow-wrap:break-word}
+
+@media (max-width:820px){
+  html,body{font-size:17px}
+
+  /* frame: compact header, progress dots that always fit, footer with the hint on its own line */
+  .top{padding:8px 12px;gap:10px}
+  .top img{height:24px}
+  .top .name{font-size:.95rem;line-height:1.2}
+  .top .btn{min-height:44px;padding:6px 14px}
+  .top-path{width:100%;padding:10px 14px 2px;justify-content:space-between}
+  .top-path li+li{flex:1}
+  .top-path li+li::before{flex:1;width:auto;min-width:4px}
+  .top-path .dot{width:16px;height:16px}
+  .top-path .now .dot{width:20px;height:20px;border-width:4px}
+  main{padding:4px 8px calc(150px + env(safe-area-inset-bottom,0px))}
+  .screen{padding:20px 16px 24px;border-radius:12px;margin-top:6px}
+  .foot-in{flex-wrap:wrap;gap:6px 10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  .hint{order:-1;flex:1 0 100%;text-align:center;font-size:.85rem;line-height:1.3}
+  .hint:empty{display:none}
+  #next{margin-left:auto}
+  .foot .btn{min-height:48px;padding:8px 20px}
+
+  /* type */
+  h1{font-size:1.65rem;margin-bottom:10px}
+  .lead{font-size:1.08rem}
+  .q{font-size:1.1rem}
+  .key{font-size:1rem;padding:14px 16px;gap:12px}
+  .fb{padding:10px 12px}
+
+  /* hero */
+  .is-hero h1{font-size:2.1rem;padding:28px 20px 0}
+  .hero{grid-template-columns:1fr;gap:8px;padding:0 20px 28px}
+  .hero-sub{font-size:1.15rem}
+  .hero-art .art{max-height:34vh}
+
+  /* every side-by-side layout stacks */
+  .split,.split.wide-map,.find,.sort,.two,.cols3,.lenses,.lenses.n2,.lenses.n3,.lenses.n1{grid-template-columns:1fr}
+  .split{gap:14px}
+  .art-box{padding:4px}
+  .art-box.zoom svg,.screen .art.map,.spots .art{max-height:none}
+  .lenses .lens-art svg{max-height:26vh}
+  .lens{flex-direction:row;align-items:center;text-align:left;padding:10px;font-size:1rem}
+  .lens-art{flex:0 0 42%}
+
+  /* team maps: keep labels readable, swipe sideways for the rest */
+  .art-box:has(> .art.map){overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .art-box > .art.map{min-width:600px}
+  .art-box:has(> .art.map)::before{content:"Swipe sideways to see the whole map \2192";display:block;position:sticky;left:0;font-size:.8rem;color:var(--muted);padding:2px 4px 4px}
+
+  /* card sets: natural heights, fewer columns */
+  .tiles,.teams,.blocks,.flips,.lenses,.path,.opts.cols3,.opts.cols4,.cols3,.levels,.mcol{grid-auto-rows:auto}
+  .tiles,.blocks{grid-template-columns:1fr}
+  .tiles li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px}
+  .tiles .ico{width:52px;height:52px;padding:10px;grid-row:span 2}
+  .tiles h2{margin-top:0}
+  .teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .team{min-height:0;padding:14px 8px}
+  .team .team-ico{width:60px;height:60px}
+  .block{min-height:0;padding:14px}
+  .flips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .flip{min-height:96px;padding:10px 6px}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .step.tall{min-height:120px}
+  .opts.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.cols4 .opt{min-height:96px;padding:10px 8px}
+  .opt{min-height:52px;padding:10px 14px}
+
+  /* 2.4 match: keep the two columns side by side so a pair stays in view */
+  .match{grid-template-columns:1fr 1fr;gap:10px}
+  .mc{font-size:.9rem;padding:8px 10px;min-height:52px}
+
+  /* 3.2 sort: drop zones in one column, full width */
+  .zones{grid-template-columns:1fr}
+  .zone{min-height:60px}
+
+  /* 1.3 timeline runs down the screen */
+  .tl{grid-template-columns:1fr;gap:0;margin:12px 0}
+  .tl li{text-align:left;padding:8px 8px 10px 44px;min-height:52px}
+  .tl li::before{display:block!important;top:0;bottom:0;left:18px;right:auto;width:4px;height:auto}
+  .tl li:first-child::before{top:18px}
+  .tl li:last-child::before{bottom:auto;height:18px}
+  .tl li::after{top:10px;left:10px;margin-left:0}
+  .tl-day{display:inline;margin-right:6px}
+  .tl-t{display:inline;padding:0;font-size:.95rem}
+
+  /* 1.4 the chain of teams runs down the left, the broken hand-offs are explained on the right */
+  .gaps2{grid-template-columns:minmax(96px,120px) minmax(0,1fr);column-gap:14px;row-gap:0;align-items:center}
+  .gaps2>*{grid-column:1!important}
+  .gaps2>:nth-child(1){grid-row:1} .gaps2>:nth-child(2){grid-row:2} .gaps2>:nth-child(3){grid-row:3}
+  .gaps2>:nth-child(4){grid-row:4} .gaps2>:nth-child(5){grid-row:5} .gaps2>:nth-child(6){grid-row:6}
+  .gaps2>:nth-child(7){grid-row:7} .gaps2>:nth-child(8){grid-row:8} .gaps2>:nth-child(9){grid-row:9}
+  .gaps2 .gteam{font-size:.85rem}
+  .gaps2 .ggap{width:6px;height:34px;justify-self:center}
+  .gaps2 .ggap.bad{width:6px;height:58px;background:repeating-linear-gradient(180deg,var(--crit) 0 8px,transparent 8px 14px)}
+  .gaps2>.gnote:nth-child(10){grid-column:2!important;grid-row:3 / 6}
+  .gaps2>.gnote:nth-child(11){grid-column:2!important;grid-row:7 / 10}
+  .gnote::before{top:50%;left:-10px;margin:-9px 0 0;border:9px solid transparent;border-left:0;border-right-color:var(--crit)}
+
+  /* 2.3 find three things: bigger picture, smaller markers, findings listed underneath */
+  .spot{width:38px;height:38px;margin:-19px 0 0 -19px;font-size:1rem}
+  .bubble{display:none}
+
+  /* 5.3 the year: five compact day buttons in one row */
+  .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .levels li+li .lvl::before{display:none}
+  .lvl{padding:8px 2px;gap:2px}
+  .lvl b{font-size:.72rem;line-height:1.15}
+  .lvl > span:not(.lvl-ico){display:none}
+  .lvl-ico{width:34px;height:34px}
+  .lvl-next{font-size:.65rem;padding:1px 6px}
+  .now-day{font-size:1rem;flex-wrap:wrap}
+
+  /* 4.2 and 5.4: answers sit in a grid (two by two for four answers, one row for three) */
+  .cols3>.diag .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols3>.diag .opts:not(:has(> :nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols3>.diag .opt{min-height:52px;padding:8px 6px;justify-content:center;text-align:center;font-size:.9rem}
+  .cols3>.diag .opt .opt-mark{display:none}
+
+  /* panels */
+  .why{flex-direction:column;gap:10px;padding:18px;font-size:1.05rem}
+  .book,.book.big{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+  .book.big img{width:150px}
+  .recap li{font-size:1rem}
+  .score b{font-size:2.4rem}
+  table.cmp{font-size:.85rem}
+  table.cmp th,table.cmp td{padding:8px 6px}
+  .wb-sheet{padding:12px}
+  .wbt{font-size:.78rem}
+  .dlg{width:100%;padding:16px}
+  .found-panel{padding:12px}
+}
+
+@media (max-width:420px){
+  .top .name{font-size:.85rem}
+  h1{font-size:1.5rem}
+  .is-hero h1{font-size:1.85rem}
+  .teams .quote{font-size:.85rem}
+  .gaps2{grid-template-columns:92px minmax(0,1fr);column-gap:10px}
+}
+
+/* touch screens: no sticky hover colours left behind after a tap */
+@media (hover:none){
+  .btn:hover{background:#fff}
+  .btn.primary:hover,.btn.big:hover{background:var(--blue)}
+  .team:hover:not(.on),.lens:hover:not(.on){border-color:var(--line)}
+}
+
+/* header: room for the full screen button; safe area when opened from the home screen */
+.top{padding-top:max(8px,env(safe-area-inset-top,0px))}
+.fs-top .fs-t{white-space:nowrap}
+@media (max-width:820px){
+  .fs-top{padding:6px 10px}
+  .tl li.bad{background:linear-gradient(90deg,transparent 34px,#FFF1EE 34px);border-radius:0 10px 10px 0}
+  .tl li::before{left:18px;right:auto}
+}
+@media (max-width:560px){
+  .fs-top .fs-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fs-top{width:44px;padding:0;justify-content:center}
+}
+/* very narrow phones: drop the header title (the screen heading says it) so nothing pushes the page sideways */
+.top .name{min-width:0;overflow:hidden}
+@media (max-width:400px){
+  .top{gap:8px}
+  .top img{height:22px}
+  .top .name{visibility:hidden}
+  .top .btn{padding:6px 12px}
+}
+
 </style>
 </head>
 <body>
 <a class="sr" href="#screen">Skip to content</a>
-<header class="top"><img id="brand" alt="kelle.Studio"><span class="name">Introduction to CSM</span><button type="button" class="btn" id="menuBtn" aria-haspopup="dialog">Menu</button></header>
+<header class="top"><img id="brand" alt="kelle.Studio"><span class="name">Introduction to CSM</span><button type="button" class="btn fs-top" id="fsBtn" data-fs hidden>Full screen</button><button type="button" class="btn" id="menuBtn" aria-haspopup="dialog">Menu</button></header>
 <nav aria-label="Progress"><ol class="top-path" id="path"></ol></nav>
 <main><section id="screen" class="screen" aria-live="off"></section></main>
 <footer class="foot"><div class="foot-in"><button type="button" class="btn" id="back">Back</button><span class="hint" id="hint" role="status"></span><button type="button" class="btn primary" id="next">Next</button></div></footer>
@@ -456,7 +664,11 @@ var ART = (function () {
     chef: '<path d="M7 13.5V20h10v-6.5"/><path d="M7 13.5a3.5 3.5 0 0 1-.5-6.9A4 4 0 0 1 12 4a4 4 0 0 1 5.5 2.6 3.5 3.5 0 0 1-.5 6.9z"/><path d="M7 17h10"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
     arrow: '<path d="M4 12h15"/><path d="M14 7l5 5-5 5"/>',
-    regulator: '<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'
+    regulator: '<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+    expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+    cart: '<path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'
   };
   function icon(name, size, cls) {
     return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" width="' + (size || 24) + '" height="' + (size || 24) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + I[name] + "</svg>";
@@ -663,6 +875,7 @@ if (typeof module !== "undefined") { module.exports = ART; }
 /* Edition: generic, for mixed cohorts. Story: Priya's first day at work. Three lenses. */
 var ED = {
   id: "generic", lenses: ["football", "road", "kitchen"],
+  buyUrl: "https://amzn.eu/d/078zDORP",
   heroSub: "Why good teams can still let people down, and what to do about it.",
   viewTile: "Football, road traffic or a busy kitchen: whichever clicks for you.",
   sections: ["Welcome", "Everyone did their job", "The view from above", "The building blocks", "Is the pass any good?", "Under pressure", "What would you fix?", "Your journey", "Quick check", "Finish"],
@@ -750,7 +963,7 @@ var ED = {
   conditions: "The pressures you work under, from quiet months to peaks."
 };
 
-/* Introduction to CSM: self-paced pre-module (SCORM 2004 3rd Edition, single SCO).
+/* Introduction to CSM: self-paced pre-module (web edition).
    Screens follow the approved storyboard. State (position, lens, answers, score) goes to the LMS;
    the learner's own reflections and story stay in this browser only. */
 var APP = (function () {
@@ -936,7 +1149,7 @@ var APP = (function () {
     title: "Introduction to CSM", next: "Start", hero: true,
     body: function () {
       return '<div class="hero"><div class="hero-art">' + A.network({ anim: !reduce }) + '</div><div class="hero-txt"><p class="hero-sub">' + ED.heroSub + '</p>' +
-        '<p class="hero-meta">' + icon("eye", 20) + " About 30 minutes. Your progress saves, so you can stop and come back.</p></div></div>";
+        '<p class="hero-meta">' + icon("eye", 20) + " About 30 minutes. Your progress saves, so you can stop and come back.</p>" + deviceNote() + "</div></div>";
     }
   });
   def("0.2", 0, {
@@ -948,10 +1161,34 @@ var APP = (function () {
         '<li>' + icon("smile", 40) + "<h2>No pass mark</h2><p>The short check at the end is for you, not a test.</p></li></ul>" + bookCard(false);
     }
   });
+  /* small screens: a gentle note that a bigger screen is better, plus a way to go full screen */
+  function fsOk() { var d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled); }
+  function fsOn() { var d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function fsToggle() {
+    var d = document, el = d.documentElement;
+    try {
+      if (fsOn()) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
+      else { var r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (r && r.catch) r.catch(function () {}); }
+    } catch (e) {}
+  }
+  function fsLabel() {
+    var on = fsOn();
+    document.querySelectorAll("[data-fs]").forEach(function (b) {
+      b.innerHTML = icon(on ? "shrink" : "expand", 20) + '<span class="fs-t">' + (on ? "Exit full screen" : "Full screen") + "</span>";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function deviceNote() {
+    var ios = /iPhone|iPod/.test(navigator.userAgent || "");
+    return '<div class="device-note">' + icon("phone", 22) + '<div><p><b>On a phone?</b> It works here, but it\'s easier on a tablet or computer, where the pictures have more room.</p>' +
+      (fsOk() ? '<p><button type="button" class="btn fs-big" data-fs>' + icon("expand", 20) + '<span class="fs-t">Full screen</span></button></p>'
+        : ios ? '<p class="small">For full screen on an iPhone: tap Share, then Add to Home Screen, and open it from there.</p>' : "") + "</div></div>";
+  }
   function bookCard(big) {
     return '<aside class="book' + (big ? " big" : "") + '">' + (COVER ? '<img src="' + COVER + '" alt="Cover of the book Capability Systems Methodology by Kevin Koranteng Cheeseman">' : "") +
       "<div>" + (big ? '<p class="book-h">Want to go deeper?</p>' : "") + "<p>Based on the book <cite>Capability Systems Methodology</cite> by Kevin Koranteng Cheeseman.</p>" +
-      (big ? '<p class="tag">“Short by design. Read in an evening. Use it on Monday.”</p>' : "") + "</div></aside>";
+      (big ? '<p class="tag">“Short by design. Read in an evening. Use it on Monday.”</p>' : "") +
+      (ED.buyUrl ? '<p class="buy"><a class="btn buy-btn" href="' + ED.buyUrl + '" target="_blank" rel="noopener">' + icon("cart", 20) + ' Buy the book on Amazon<span class="sr"> (opens in a new tab)</span></a></p>' : "") + "</div></aside>";
   }
 
   def("1.1", 1, {
@@ -1435,7 +1672,7 @@ var APP = (function () {
     root.className = "screen" + (s.hero ? " is-hero" : "");
     root.innerHTML = (s.hero ? "" : '<p class="kicker">' + (S.replay ? "Another view · " + LENS[L()].name : '<span class="secnum">' + s.sec + "</span>" + secName(s.sec)) + "</p>") +
       '<h1 tabindex="-1" id="h1">' + titleOf(s) + "</h1>" + s.body();
-    progress(); updateNav(); save();
+    progress(); updateNav(); save(); fsLabel();
     if (!keepFocus) { var h = $("h1"); if (h) h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
   function progress() {
@@ -1491,6 +1728,7 @@ var APP = (function () {
       var t = e.target.closest("button"); if (!t) return;
       if (t.id === "next") return go(1);
       if (t.id === "back") return go(-1);
+      if (t.hasAttribute("data-fs")) return fsToggle();
       if (t.id === "menuBtn") return openMenu();
       if (t.id === "menuClose") return closeMenu();
       if (t.id === "menuOther") { closeMenu(); S.replay = false; S.pos = "9.2"; render(); return; }
@@ -1505,6 +1743,8 @@ var APP = (function () {
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("menu").hidden) closeMenu(); });
     window.addEventListener("pagehide", function () { save(); SCO.end((Date.now() - started) / 1000); });
     window.addEventListener("beforeunload", function () { save(); SCO.end((Date.now() - started) / 1000); });
+    var fb = $("fsBtn"); if (fb) { fb.hidden = !fsOk(); fsLabel(); }
+    document.addEventListener("fullscreenchange", fsLabel); document.addEventListener("webkitfullscreenchange", fsLabel);
     var s = cur(); if (s.enter) s.enter();
     render(true);
   }
